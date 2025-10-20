@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mimir</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        @font-face {
+            font-family: "Bosca";
+            src: url("Bosca.ttf") format("truetype");
+        }
+
+        body {
+            font-family: "Bosca";
+            background-color: #FBF8F1;
+            color: #2C2C2C;
+            padding-top: 100px; /* space for fixed header */
+        }
+
+        header {
+            background: #F7ECDE;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            flex-wrap: wrap;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000; /* ensure header is on top */
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        nav a {
+            text-decoration: none;
+            color: #2C2C2C;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        nav a:hover {
+            background-color: #2C2C2C;
+            color: #FBF8F1;
+        }
+        .nav-btn {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #FBF8F1;
+        }
+        .nav-liens {
+            display: flex;
+            gap: 10px;
+        }
+        .login { 
+            background-color: #2C2C2C; 
+            text-decoration: none;
+        }
+
+        .sign-up { 
+            background-color: #2C2C2C; 
+            text-decoration: none;
+        }
+
+        .big-title {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            position: relative;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bigt-quote {
+            font-size: 2rem;
+            color: #2C2C2C;
+            line-height: 1.2;
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+
+        .bigt-quote span {
+            background: #54BAB9;
+            opacity: 0.7;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            position: absolute;
+            left: 20%;
+            transform: translateX(-60%);
+            z-index: -1;
+            display: block;
+        }
+
+        .search-container {
+            margin: 0 auto 35px auto;
+            width: 400px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid black;
+            outline: none;
+            font-size: 1.1rem;
+            width: 500px;
+        }
+
+        .search-btn {
+            margin-left: -45px;
+            background: #6fc1c4;
+            border: none;
+            color: #FBF8F1;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-left: 150px;
+        }
+
+        .books-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 100px;
+            padding: 0 20px 50px 20px;
+        }
+
+        .book-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 229px;
+        }
+
+        .book-card img {
+            width: 229px;
+            height: 330px;
+            border-radius: 6px;
+        }
+
+        .book-card-title {
+            margin-top: 10px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .button{
+            width: 150px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #2C2C2C;
+            background: #FBF8F1;
+            border: 1px solid black;
+            border-radius: 6px;
+            
+        }
+        .butm{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .book{
+            width: 100%;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            
+        }
+        .text{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .title{
+            width: 1000px;
+            height: 400px;
+            background-color: #F9F2E7;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        footer{
+            width: 100%;
+            height: 100px;
+            color: #2C2C2C;
+            background-color: #F7ECDE;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+       <div class="brand"><img src="mirmir2.png" width="70px" height="35px" alt="logo" ></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="allbooks.html">All Books</a>
+            <a href="requestbook.html">Request A Book</a>
+            <a href="ourteam.html">Our Team</a>
+        </nav> 
+        <div class="nav-liens">
+            <a href="login.html" class="nav-btn login">Login</a>
+            <a href="signup.html" class="nav-btn sign-up">Sign Up</a>
+        </div>
+    </header>
+
+    <div class="big-title">
+        <div class="bigt-quote">
+            <span></span>
+            A Reader Lives a <br> Thousand Lives Before <br> he Dies.
+        </div>
+        <form class="search-container">
+            <input class="search-input" type="text" placeholder="Search by book or author">
+            <button class="search-btn"><img src="search.png" width="15px" height="15px" alt=""></button>
+        </form>
+    </div>
+
+    <div class="section-title">Recently Added</div>
+    <div class="books-row">
+        <div class="book-card">
+            <a href="singlepage.html" ><img src="alchemist.jpg" alt="img1"></a>
+            <div class="book-card-title">The Alchemist</div>
+            <div class="book-card-author">Mike Papantonio</div>
+        </div>
+        <div class="book-card"></a>
+            <a href="singlepage.html" ><img src="The Academy.jpg" alt="img2" ></a>
+            <div class="book-card-title" >The Academy</div>
+            <div class="book-card-author">Mike Papantonio</div>
+        </div>
+        <div class="book-card">
+            <a href="singlepage.html" ><img src="james.jpg" alt="img3"></a>
+            <div class="book-card-title">James</div>
+            <div class="book-card-author">Mike Papantonio</div>
+        </div>
+        <div class="book-card">
+            <a href="singlepage.html" ><img src="The Middleman.jpg" alt="img4"></a>
+            <div class="book-card-title">The Middleman</div>
+            <div class="book-card-author">Mike Papantonio</div>
+        </div>
+    </div>
+    <div class="books-row">
+        <div class="book-card">
+            <a href="singlepage.html" ><img src="The Paper Palace.jpg" alt="img5"></a>
+            <div class="book-card-title">The Wicked</div>
+            <div class="book-card-author">Mike Papantonio</div>
+        </div>
+        <div class="book-card">
+            <a href="singlepage.html" ><img src="the woman.jpg" alt="img6"></a>
+            <div class="book-card-title">The Woman</div>
+            <div class="book-card-author">Mike Papantonio</div>
+        </div>
+        <div class="book-card">
+            <a href="singlepage.html" ><img src="Never Lie.jpg" alt="img7"></a>
+            <div class="book-card-title">Never Lie</div>
+            <div class="book-card-author">Mike Papantonio</div>
+        </div>
+        <div class="book-card">
+            <a href="singlepage.html" ><img src="hello.jpg" alt="img8"></a>
+            <div class="book-card-title">Hello Beautiful</div>
+            <div class="book-card-author">Mike Papantonio</div>
+        </div>
+    </div>
+    <div class="butm">
+    <a class="button"  href="allbooks.html">All Books</a> 
+    </div>
+
+    <div class="book">
+    <div class="section-title">Book Of the Week</div>
+    <div class="text" >
+    <img style= "border-radius: 6px;" src= "The Middleman.jpg" width="250px" height="400px">
+    <div class="title">
+    <h1 style="color : #000000 ; font-weight: lighter; font-size: 54px;"> The Middleman </h1>
+    <p style=" color : #DEA331; font-weight: lighter;"> Mike Papantonio  .  2024  .  Legal Thriller / Crime Fiction / Political Suspense</p>
+    <p style="color : #646464; font-weight: lighter; font-size: 18px;"> A powerful lawyer uncovers a deadly conspiracy inside the pharmaceutical industry.<br> When a whistleblower risks everything to expose the truth about corrupt middlemen controlling drug prices, the fight for justice turns dangerous. <br>Betrayal, murder, and greed collide as the courtroom becomes a battlefield—and one man dares to take down the system built on lies.</p>
+    </div>
+    </div>
+    </div>
+<footer>
+       <p>&copy; 2025 Mirmir. All Rights Reserved.</p>
+       <p>Email: contact@mirmir.com | Phone: +212 5XX-XXXXXX</p>
+    </footer>
+</body>
+</html>
